@@ -1,0 +1,130 @@
+{
+  "name": "Arcane v3.x",
+  "repo": "ghcr.io/getarcaneapp/manager:v3",
+  "registry": null,
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "shell",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped --cgroupns=host",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3552]",
+  "icon": "https://getarcane.app/img/favicon.ico",
+  "category": ["System"],
+  "project": "https://getarcane.app/",
+  "support": "https://github.com/getarcaneapp/arcane/discussions",
+  "description": "Modern Docker management, designed for everyone. https://getarcane.app/",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "AppData",
+      "host": "/mnt/cache/appdata/arcane",
+      "container": "/app/data",
+      "description": "Arcane data directory (database, keys, initial admin password)",
+      "required": true
+    },
+    {
+      "name": "Docker Socket",
+      "host": "/var/run/docker.sock",
+      "container": "/var/run/docker.sock",
+      "description": "Docker socket for Arcane to manage containers",
+      "required": true
+    },
+    {
+      "name": "Projects",
+      "host": "/mnt/cache/appdata/projects",
+      "container": "/mnt/cache/appdata/projects",
+      "description": "[OPTIONAL] Directory containing your compose projects. Host and container paths must be identical, and must match ARCANE_PROJECTS_DIRECTORY below.",
+      "required": false
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI Port",
+      "host": "3552",
+      "container": "3552",
+      "protocol": "TCP",
+      "description": "WebUI Port",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": null
+    }
+  ],
+  "variables": [
+    {
+      "name": "ARCANE_ENCRYPTION_KEY",
+      "key": "ARCANE_ENCRYPTION_KEY",
+      "value": "",
+      "description": "Key used to encrypt stored secrets (min. 32 chars). Generate with: openssl rand -hex 32  or  docker run --rm ghcr.io/getarcaneapp/manager:latest /app/arcane generate secret (use the last line of output)",
+      "required": true,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "ARCANE_APP_URL",
+      "key": "ARCANE_APP_URL",
+      "value": "http://localhost:3552",
+      "description": "URL you use to reach Arcane in the browser, e.g. http://[server-ip]:3552 or your reverse proxy address",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": "http://localhost:3552"
+    },
+    {
+      "name": "ARCANE_PROJECTS_DIRECTORY",
+      "key": "ARCANE_PROJECTS_DIRECTORY",
+      "value": "/mnt/cache/appdata/projects",
+      "description": "[OPTIONAL] Compose projects directory inside the container. Must match the Projects path above.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "ARCANE_ANALYTICS_ENABLED",
+      "key": "ARCANE_ANALYTICS_ENABLED",
+      "value": "false",
+      "description": "[OPTIONAL] Set to true to allow anonymous analytics",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "UTC",
+      "description": "Timezone",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": "1000",
+      "description": "User ID the process runs as (Arcane defaults to 65532 if unset)",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": "1000"
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": "1000",
+      "description": "Group ID the process runs as (Arcane defaults to 65532 if unset)",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": "1000"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}
